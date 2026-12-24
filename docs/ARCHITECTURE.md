@@ -18,8 +18,10 @@ app/src/main/kotlin/io/github/smileplzz/airwave/
 1. `IptvOrgApi` downloads the master playlist and five metadata files from `iptv-org.github.io`. The playlist has names, logos, categories and stream URLs. Countries, languages, alternative names, the adult flag and the takedown list are only in the metadata.
 2. `M3uParser` streams the playlist and skips malformed entries.
 3. `CatalogueBuilder` separates name, quality and labels, joins the metadata on `tvg-id`, and drops adult channels, takedowns, duplicates and protocols the player cannot open.
-4. Room replaces the stored catalogue in one transaction.
-5. `Catalogue` holds the channels in memory with category, country and language indexes. Browsing, filtering and search use only this, never the network.
+4. `Catalogue` holds the channels in memory with category, country and language indexes, and is shown straight away. Browsing, filtering and search use only this, never the network.
+5. Room then replaces the stored catalogue in one transaction. Writing comes last because it is slow on a cheap TV.
+
+The metadata is about 16 MB of JSON, so it is read with Android's own `JsonReader`. That code is already compiled on the device, which matters most on the first launch.
 
 A refresh never makes things worse. If the download fails, or the result is less than half its previous size, the stored catalogue stays. If only the metadata fails, no channel that has not already passed the adult and takedown filter is added, and a first run stops with an error.
 
