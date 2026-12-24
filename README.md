@@ -1,5 +1,16 @@
 # Airwave-android-app-TV
 
+A live TV app for Android TV and Google TV, built on the public iptv-org channel list.
+
+- **Download:** [latest release](https://github.com/smile-plzz/Airwave-android-app-TV/releases/latest)
+- [Install, remote control and build instructions](docs/INSTALL.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Known limitations and next steps](docs/LIMITATIONS.md)
+
+Airwave is not affiliated with iptv-org or any broadcaster. It hosts no video, and listed streams are not verified or licensed by this project.
+
+The product and engineering brief the app is built from follows.
+
 # **Product & Engineering Handoff: Android TV IPTV Application**
 
 PROJECT BRIEF · ANDROID TV · PRODUCT DESIGN & DEVELOPMENT
